@@ -20,7 +20,7 @@ public class StringExample {
 
     @Example(name = "Unique id generator")
     void generateUniqueId() {
-        new UniqueIdGenerator().generateUID(4);
+        new UniqueIdGenerator().generateUUID(4);
     }
 
     @Example
@@ -53,7 +53,7 @@ public class StringExample {
         String test = "... ... \\. ..";
 
         log.info("{}", test.replace(".", "Test-"));
-        log.info("{}", test.replaceAll("\\.", "Test-"));
+        log.info("{}", test.replace("\\.", "Test-"));
     }
 
     @Example
