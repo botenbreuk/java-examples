@@ -9,11 +9,12 @@
     <version>1.0.0</version>
 
     <properties>
+        <!-- Config properties -->
         <java.version>25</java.version>
         <maven.compiler.release>${java.version}</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
+        <!-- Dependencies -->
         <google-guava.version>33.8.0-jre</google-guava.version>
         <commons-collections4.version>4.6.0</commons-collections4.version>
         <commons-lang3.version>3.22.0</commons-lang3.version>
@@ -26,10 +27,16 @@
         <logback.version>1.6.8</logback.version>
         <slf4j.version>2.0.20</slf4j.version>
 
+        <!-- Testing -->
         <junit.version>6.1.3</junit.version>
         <archunit.version>1.5.1</archunit.version>
         <assertj.version>3.27.7</assertj.version>
+
+        <!-- Plugins -->
+        <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+        <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
         <dependency-check-maven.version>13.0.0</dependency-check-maven.version>
+        <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
     </properties>
 
     <dependencyManagement>
@@ -134,9 +141,8 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.16.0</version>
+                <version>${maven-compiler-plugin.version}</version>
                 <configuration>
-                    <release>${maven.compiler.release}</release>
                     <annotationProcessorPaths>
                         <path>
                             <groupId>org.projectlombok</groupId>
@@ -150,7 +156,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.6.1</version>
+                <version>${maven-surefire-plugin.version}</version>
             </plugin>
 
             <plugin>
@@ -166,10 +172,11 @@
                     <suppressionFile>owasp-suppressions.xml</suppressionFile>
                 </configuration>
             </plugin>
+
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
-                <version>0.8.16</version>
+                <version>${jacoco-maven-plugin.version}</version>
                 <executions>
                     <execution>
                         <goals>
