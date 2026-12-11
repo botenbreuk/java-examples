@@ -17,9 +17,17 @@ There is a JavaExamples run configuration that be selected.
 
 ### Terminal
 
+Via shade plugin:
+
 ```shell
 mvn clean verify -DskipTests
 java -jar target/java-examples-1.0.0.jar
+```
+
+Via exec plugin:
+
+```shell
+mvn clean compile exec:java 
 ```
 
 ## How to create examples
