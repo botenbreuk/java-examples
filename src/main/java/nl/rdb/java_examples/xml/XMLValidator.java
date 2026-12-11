@@ -1,6 +1,6 @@
 package nl.rdb.java_examples.xml;
 
-import java.io.File;
+import java.net.URL;
 import java.util.Objects;
 
 import javax.xml.XMLConstants;
@@ -40,7 +40,7 @@ public class XMLValidator {
             Validator validator = initValidator(xsd);
             validator.setErrorHandler(xsdErrorHandler);
 
-            validator.validate(new StreamSource(getFile(xml)));
+            validator.validate(getSource(xml));
             log.info("XML true");
         } catch (SAXException e) {
             log.info("XML false");
@@ -54,12 +54,13 @@ public class XMLValidator {
 
     private Validator initValidator(String xsdPath) throws SAXException {
         SchemaFactory factory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
-        Source schemaFile = new StreamSource(getFile(xsdPath));
+        Source schemaFile = getSource(xsdPath);
         Schema schema = factory.newSchema(schemaFile);
         return schema.newValidator();
     }
 
-    private File getFile(String location) {
-        return new File(Objects.requireNonNull(getClass().getClassLoader().getResource(location)).getFile());
+    private Source getSource(String location) {
+        URL resource = Objects.requireNonNull(getClass().getClassLoader().getResource(location));
+        return new StreamSource(resource.toExternalForm());
     }
 }
